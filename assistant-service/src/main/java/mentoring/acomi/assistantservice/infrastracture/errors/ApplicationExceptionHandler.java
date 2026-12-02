@@ -15,6 +15,7 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 import mentoring.acomi.assistantservice.application.errors.BookNotFound;
 import mentoring.acomi.assistantservice.application.errors.InvalidUser;
 import mentoring.acomi.assistantservice.application.errors.TraceIntegrationException;
+import mentoring.acomi.assistantservice.application.errors.TraceNotFoundException;
 import mentoring.acomi.assistantservice.application.errors.TraceSystemUnavailableException;
 import mentoring.acomi.assistantservice.application.errors.UserNotFound;
 import mentoring.acomi.sharedcorelibrary.model.ErrorResponse;
@@ -59,6 +60,13 @@ public class ApplicationExceptionHandler {
 	@ResponseStatus(HttpStatus.FORBIDDEN)
 	public ErrorResponse handleInvalidUserError(InvalidUser e) throws Exception {
 		return buildErrorResponse(e.getCode(), e.getMessage(), "LOAN_INVALID_USER");
+	}
+	
+	@ResponseStatus(HttpStatus.NOT_FOUND)
+	@ExceptionHandler(TraceNotFoundException.class)
+	public ErrorResponse handleTraceNotFoundException(TraceNotFoundException e) throws Exception {
+		logger.error("Trace not found", e);
+		return buildErrorResponse(e.getCode(), e.getMessage(), "TRACE_NOT_FOUND");
 	}
 	
 	@ResponseStatus(HttpStatus.SERVICE_UNAVAILABLE)

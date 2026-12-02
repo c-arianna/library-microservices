@@ -5,6 +5,7 @@ import java.util.List;
 import org.springframework.stereotype.Service;
 
 import mentoring.acomi.assistantservice.application.dto.TraceSummary;
+import mentoring.acomi.assistantservice.application.model.TraceDetail;
 import mentoring.acomi.assistantservice.application.trace.TraceRepository;
 
 @Service
@@ -20,4 +21,7 @@ public class TraceService {
 		return repository.findRecentTraces(50);
 	}
 
+	public TraceDetail trace(String traceId) {
+		return repository.findByTraceId(traceId);
+	}
 }
