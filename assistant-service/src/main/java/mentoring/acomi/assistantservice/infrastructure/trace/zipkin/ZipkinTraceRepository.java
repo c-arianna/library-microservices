@@ -9,9 +9,9 @@ import java.util.stream.Collectors;
 
 import org.springframework.stereotype.Component;
 
+import mentoring.acomi.assistantservice.application.dto.TraceDetail;
 import mentoring.acomi.assistantservice.application.dto.TraceSummary;
 import mentoring.acomi.assistantservice.application.model.SpanDetail;
-import mentoring.acomi.assistantservice.application.model.TraceDetail;
 import mentoring.acomi.assistantservice.application.trace.TraceRepository;
 import mentoring.acomi.assistantservice.infrastructure.trace.model.ZipkinSpan;
 

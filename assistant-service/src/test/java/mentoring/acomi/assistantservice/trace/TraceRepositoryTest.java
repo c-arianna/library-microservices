@@ -17,9 +17,9 @@ import org.springframework.test.context.DynamicPropertySource;
 
 import com.github.tomakehurst.wiremock.junit5.WireMockExtension;
 
+import mentoring.acomi.assistantservice.application.dto.TraceDetail;
 import mentoring.acomi.assistantservice.application.dto.TraceSummary;
 import mentoring.acomi.assistantservice.application.model.SpanDetail;
-import mentoring.acomi.assistantservice.application.model.TraceDetail;
 import mentoring.acomi.assistantservice.application.trace.TraceRepository;
 
 import static com.github.tomakehurst.wiremock.client.WireMock.get;
@@ -35,9 +35,10 @@ public class TraceRepositoryTest {
 
 	private static final String TRACE_ID = "trace-1";
 	private static final String TRACE_DETAIL_URL = String.format("/api/v2/trace/%s", TRACE_ID);
-    @RegisterExtension
-    static WireMockExtension wireMock = WireMockExtension.newInstance().options(wireMockConfig().dynamicPort()).build();
     
+	@RegisterExtension
+    static WireMockExtension wireMock = WireMockExtension.newInstance().options(wireMockConfig().dynamicPort()).build();
+   
     @Autowired
     private TraceRepository repository;
 

@@ -28,7 +28,7 @@ public class ZipkinTraceMapper {
 	}
 
 	public SpanDetail toDetail(ZipkinSpan span) {
-		return new SpanDetail(getOperation(span), getServiceName(span), getKind(span), getDuration(span), span.instant());
+		return new SpanDetail(span.id(), span.parentId(), getOperation(span), getServiceName(span), getKind(span), getDuration(span), span.instant());
 	}
 
 	private String getKind(ZipkinSpan span) {

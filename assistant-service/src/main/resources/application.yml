@@ -92,6 +92,10 @@ searchSimilarBooks:
 analytics:
   prompt: classpath:/prompts/analytics.st
 
+trace:
+  analysis:
+    prompt: classpath:/prompts/trace-analysis.st
+
 assistant:
   vectorstore:
     url: ${POSTGRES_VECTOR_STORE_DB:jdbc:postgresql://localhost:5432/assistant_vector_db}

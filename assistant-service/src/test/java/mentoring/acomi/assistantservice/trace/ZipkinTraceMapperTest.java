@@ -18,7 +18,7 @@ public class ZipkinTraceMapperTest {
 	@Test
 	void shouldIgnoreSecurityInfrastructureSpans() {
 
-	    ZipkinSpan span = new ZipkinSpan("trace-1", null, "secured request", 100L, new LocalEndpoint("api-gateway"), 
+	    ZipkinSpan span = new ZipkinSpan("trace-1", "span-1", "api-gateway-span", null, "secured request", 100L, new LocalEndpoint("api-gateway"), 
 	    		1795805850519616L, Map.of());
 
 	    assertFalse(mapper.isRelevantSpan(span));
@@ -27,7 +27,7 @@ public class ZipkinTraceMapperTest {
 	@Test
 	void shouldUseHttpUrlWhenAvailable() {
 
-	    ZipkinSpan span = new ZipkinSpan("trace-1", "SERVER", "api-gateway", 100L, new LocalEndpoint("api-gateway"), 
+	    ZipkinSpan span = new ZipkinSpan("trace-1", "span-1", null, "SERVER", "api-gateway", 100L, new LocalEndpoint("api-gateway"), 
 	    		1795805850519616L, Map.of("method", "GET", "http.url", "/assistant/books/9788828781653/readingpath"));
 
 	    assertEquals("GET /assistant/books/9788828781653/readingpath", mapper.toDetail(span).operation());

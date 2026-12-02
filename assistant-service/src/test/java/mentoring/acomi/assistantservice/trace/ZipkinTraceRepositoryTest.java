@@ -23,13 +23,13 @@ public class ZipkinTraceRepositoryTest {
 
         Instant timestamp = Instant.now();
 
-        ZipkinSpan authSpan = new ZipkinSpan("trace-1", null, "authenticate bearertoken", 5000L, 
+        ZipkinSpan authSpan = new ZipkinSpan("trace-1", "span-1", "api-gateway-span", null, "authenticate bearertoken", 5000L, 
         		                   new LocalEndpoint("book-service"), timestamp.toEpochMilli(), Map.of());
 
-        ZipkinSpan slowestServerSpan = new ZipkinSpan("trace-1", "SERVER", "http get /books", 250000L, 
+        ZipkinSpan slowestServerSpan = new ZipkinSpan("trace-1", "span-2", "api-gateway-span", "SERVER", "http get /books", 250000L, 
                 					new LocalEndpoint("book-service"), timestamp.toEpochMilli(), Map.of());
 
-        ZipkinSpan fasterServerSpan = new ZipkinSpan("trace-1", "SERVER", "http get /loans", 100000L,
+        ZipkinSpan fasterServerSpan = new ZipkinSpan("trace-1", "span-3", "api-gateway-span", "SERVER", "http get /loans", 100000L,
                 					new LocalEndpoint("loan-service"), timestamp.toEpochMilli(), Map.of());
 
         Optional<ZipkinSpan> representativeSpan = service.findRepresentativeSpan(List.of(authSpan, fasterServerSpan, slowestServerSpan));
