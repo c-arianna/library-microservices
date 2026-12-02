@@ -381,6 +381,7 @@ services:
       SPRING_RABBITMQ_HOST: rabbitmq
       SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_JWK_SET_URI: http://keycloak:8080/realms/library-microservices/protocol/openid-connect/certs
       ZIPKIN_ENDPOINT: http://zipkin:9411/api/v2/spans
+      ZIPKIN_QUERY_ENDPOINT: http://zipkin:9411
       SPRING_AI_OLLAMA_BASE_URL: http://ollama:11434
       SPRING_AI_OLLAMA_CHAT_MODEL: qwen2.5:3b
       SPRING_AI_OLLAMA_EMBEDDING_MODEL: nomic-embed-text

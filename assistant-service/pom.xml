@@ -16,6 +16,7 @@
 		<spring-ai.version>2.0.1</spring-ai.version>
 		<testcontainers.version>1.21.4</testcontainers.version>
 		<archunit.version>1.5.0</archunit.version>
+		<wiremock.version>3.13.2</wiremock.version>
 	</properties>
 	
 	<dependencies>
@@ -108,6 +109,11 @@
 		</dependency>
 		
 		<dependency>
+    		<groupId>org.springframework.boot</groupId>
+    		<artifactId>spring-boot-starter-restclient</artifactId>
+		</dependency>
+
+		<dependency>
 			<groupId>com.h2database</groupId>
 			<artifactId>h2</artifactId>
 			<scope>test</scope>
@@ -149,6 +155,14 @@
 			<version>${archunit.version}</version>
 			<scope>test</scope>
 		</dependency>
+		
+		<dependency>
+    		<groupId>org.wiremock</groupId>
+    		<artifactId>wiremock-standalone</artifactId>
+    		<version>${wiremock.version}</version>
+    		<scope>test</scope>
+		</dependency>
+
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-configuration-processor</artifactId>

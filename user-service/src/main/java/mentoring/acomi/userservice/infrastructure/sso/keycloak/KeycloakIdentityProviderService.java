@@ -89,11 +89,11 @@ public class KeycloakIdentityProviderService implements IdentityProviderService 
 		HttpStatusCode status = ex.getStatusCode();
 
 		return switch (status.value()) {
-			case 400 -> new IdentityProviderException(IdentityProviderError.INVALID_USER_DATA, String.format("Invalid user data for ", email));
+			case 400 -> new IdentityProviderException(IdentityProviderError.INVALID_USER_DATA, String.format("Invalid user data for %s", email));
 			case 403 -> new IdentityProviderException(IdentityProviderError.AUTHORIZATION_DENIED, "Not authorized to create user in Keycloak");
-			case 404 -> new IdentityProviderException( IdentityProviderError.USER_ALREADY_EXISTS, String.format("User not found: ", email));
-			case 409 -> new IdentityProviderException(IdentityProviderError.USER_NOT_FOUND, String.format("User already exists: ", email));
-			default -> new IdentityProviderException(IdentityProviderError.GENERIC_ERROR, String.format("Keycloak error: ", ex.getResponseBodyAsString()));
+			case 404 -> new IdentityProviderException( IdentityProviderError.USER_ALREADY_EXISTS, String.format("User not found: %s", email));
+			case 409 -> new IdentityProviderException(IdentityProviderError.USER_NOT_FOUND, String.format("User already exists: %s", email));
+			default -> new IdentityProviderException(IdentityProviderError.GENERIC_ERROR, String.format("Keycloak error: %s", ex.getResponseBodyAsString()));
 		};
 	}
 

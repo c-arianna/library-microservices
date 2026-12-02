@@ -72,6 +72,10 @@ management:
       zipkin:
         endpoint: ${ZIPKIN_ENDPOINT:http://localhost:9411/api/v2/spans}
 
+zipkin:
+  query:
+    url: ${ZIPKIN_QUERY_ENDPOINT://localhost:9411}
+
 recommendation:
   explain:
     prompt: classpath:/prompts/recommendation-explain.st
@@ -90,7 +94,7 @@ analytics:
 
 assistant:
   vectorstore:
-    url:  ${POSTGRES_VECTOR_STORE_DB:jdbc:postgresql://localhost:5432/assistant_vector_db}
+    url: ${POSTGRES_VECTOR_STORE_DB:jdbc:postgresql://localhost:5432/assistant_vector_db}
     username: ${POSTGRES_VECTOR_STORE_USER:postgres}
     password: ${POSTGRES_VECTOR_STORE_PASSWORD:postgres}
     enabled: true
