@@ -8,4 +8,5 @@ import mentoring.acomi.assistantservice.application.dto.TraceSummary;
 public interface TraceRepository {
     List<TraceSummary> findRecentTraces(int limit);
 	TraceDetail findByTraceId(String traceId);
+	TraceDetail findRelevantSpansByTraceId(String traceId);
 }

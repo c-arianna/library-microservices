@@ -36,13 +36,26 @@ public class ZipkinTraceRepository implements TraceRepository {
 		}
 
 		return traces.stream().map(this::findRepresentativeSpan).flatMap(Optional::stream).map(mapper::toSummary)
-				.toList();
+				.sorted(durationDesc()).toList();
 	}
 
+	private Comparator<TraceSummary> durationDesc() {
+		return Comparator.comparingLong(TraceSummary::duration).reversed();
+	}
+	
 	@Override
 	public TraceDetail findByTraceId(String traceId) {
-		 List<ZipkinSpan> spans = client.getTraceDetail(traceId);
-		 return getTraceDetail(traceId, spans);
+		 return getTraceDetail(traceId, false);
+	}
+	
+	@Override
+	public TraceDetail findRelevantSpansByTraceId(String traceId) {
+		return getTraceDetail(traceId, true);
+	}
+	
+	private TraceDetail getTraceDetail(String traceId, boolean onlyRelevantSpan) {
+		List<ZipkinSpan> spans = client.getTraceDetail(traceId);
+		 return getTraceDetail(traceId, spans, onlyRelevantSpan);
 	}
 
 	public Optional<ZipkinSpan> findRepresentativeSpan(List<ZipkinSpan> trace) {
@@ -58,14 +71,21 @@ public class ZipkinTraceRepository implements TraceRepository {
 		return trace.stream().filter(span -> "SERVER".equals(span.kind())).max(Comparator.comparingLong(ZipkinSpan::duration));
 	}
 
-	private TraceDetail getTraceDetail(String traceId, List<ZipkinSpan> spans) {
-		
-		List<SpanDetail> spansDetail = spans.stream().filter(mapper::isRelevantSpan)
-				                                     .sorted(Comparator.comparingLong(ZipkinSpan::duration).reversed())
+	private TraceDetail getTraceDetail(String traceId, List<ZipkinSpan> spans, boolean applyRelevantFilter) {
+				
+		List<SpanDetail> spansDetail = applyRelevantFilter ? 
+				
+				spans.stream().filter(mapper::isRelevantSpan).sorted(Comparator.comparingLong(ZipkinSpan::duration).reversed())
 				                                     .map(mapper::toDetail)
-				                                     .toList();
-		
-		 long duration = spansDetail.stream().mapToLong(SpanDetail::duration).max().orElse(0);
+				                                     .toList()
+				                                     
+				                                     :
+				                                    	 
+				spans.stream().sorted(Comparator.comparingLong(ZipkinSpan::duration).reversed())
+				              .map(mapper::toDetail)
+				              .toList();
+				
+		 long duration = calculateTraceDuration(spansDetail);
 		 
 		 Set<String> services = spansDetail.stream().map(SpanDetail::service).collect(Collectors.toCollection(LinkedHashSet::new));
 		 
@@ -74,5 +94,13 @@ public class ZipkinTraceRepository implements TraceRepository {
 	
 	private String getServiceName(ZipkinSpan span) {
 		return span.localEndpoint() != null ? span.localEndpoint().serviceName() : "unknown";
+	}
+	
+	private long calculateTraceDuration(List<SpanDetail> spans) {
+
+	    return spans.stream().filter(span -> span.parentSpanId() == null)
+	                         .mapToLong(SpanDetail::duration)
+	                         .findFirst()
+	                         .orElse(spans.stream().mapToLong(SpanDetail::duration).max().orElse(0));
 	}
 }

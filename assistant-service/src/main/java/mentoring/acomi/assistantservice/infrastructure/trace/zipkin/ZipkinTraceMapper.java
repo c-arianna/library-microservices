@@ -13,15 +13,17 @@ import mentoring.acomi.assistantservice.infrastructure.trace.model.ZipkinSpan;
 public class ZipkinTraceMapper {
 
 	private static final Set<String> IGNORED_SPANS = Set.of(
-	        "security filterchain before",
-	        "security filterchain after",
-	        "authorize exchange",
-	        "authorize request",
-	        "secured request",
-	        "tool _calling ",
-	        "call",
-	        "spring_ai chat_client"
-	);
+		    "security filterchain before",
+		    "security filterchain after",
+		    "authorize exchange",
+		    "authorize request",
+		    "authorize method",
+		    "authenticate bearertoken",
+		    "secured request",
+		    "tool _calling ",
+		    "call",
+		    "spring_ai chat_client"
+		);
 	
 	public TraceSummary toSummary(ZipkinSpan span) {
 		return new TraceSummary(span.traceId(), getOperation(span), getServiceName(span), getDuration(span), span.instant());

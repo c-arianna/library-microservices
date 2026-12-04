@@ -31,7 +31,7 @@ public class TraceService {
 
 	public TraceAnalysis analyzeTrace(String traceId) {
 		
-		TraceDetail trace = repository.findByTraceId(traceId);
+		TraceDetail trace = repository.findRelevantSpansByTraceId(traceId);
 		TraceAnalysisContext context = buildTraceAnalysisContext(trace);
 		return aiService.analyzeTraceContext(context);
 	}
@@ -43,5 +43,6 @@ public class TraceService {
                 trace.duration(),
                 trace.services(),
                 trace.spans());
-}
+	}
+	
 }

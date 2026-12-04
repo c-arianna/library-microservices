@@ -43,7 +43,7 @@ public class TraceServiceTest {
 
         TraceAnalysis expected = new TraceAnalysis("summary", List.of("finding 1"), List.of("recommendation 1"));
 
-        when(traceRepository.findByTraceId(TRACE_ID)).thenReturn(traceDetail);
+        when(traceRepository.findRelevantSpansByTraceId(TRACE_ID)).thenReturn(traceDetail);
         when(analyzer.analyzeTraceContext(context)).thenReturn(expected);
 
         TraceAnalysis result = service.analyzeTrace(TRACE_ID);
@@ -56,7 +56,7 @@ public class TraceServiceTest {
 
         assertEquals(1, result.recommendations().size());
 
-        verify(traceRepository).findByTraceId(TRACE_ID);
+        verify(traceRepository).findRelevantSpansByTraceId(TRACE_ID);
         verify(analyzer).analyzeTraceContext(context);
         
     }
